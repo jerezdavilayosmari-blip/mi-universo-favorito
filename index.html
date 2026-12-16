@@ -2,14 +2,253 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi universo favorito eres tú</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi universo favorito eres tú 💙</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #eef5ff;
+  background: radial-gradient(ellipse at top, #173b75, #08152f 55%, #030817);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 58px);
+  color: #d7e9ff;
+  text-shadow: 0 0 20px #579aff;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #b9d5ff;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.heart {
+  font-size: 35px;
+  margin: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.section {
+  margin-top: 65px;
+}
+
+h2 {
+  color: #c6ddff;
+  font-size: 27px;
+}
+
+.message {
+  background: rgba(112, 160, 230, .12);
+  border: 1px solid rgba(180, 215, 255, .3);
+  padding: 25px;
+  border-radius: 20px;
+  line-height: 1.8;
+  box-shadow: 0 0 25px rgba(72, 139, 255, .12);
+}
+
+button {
+  background: linear-gradient(135deg, #548bdc, #263f83);
+  color: white;
+  border: 1px solid #a8ccff;
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-size: 16px;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#surprise {
+  display: none;
+  margin-top: 22px;
+  color: #d9eaff;
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.photo {
+  min-height: 155px;
+  border: 1px solid #739edb;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #203f76, #101d40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4e5ff;
+  padding: 12px;
+  box-shadow: 0 0 15px rgba(93, 153, 255, .15);
+}
+
+.photo:last-child {
+  grid-column: 1 / -1;
+}
+
+footer {
+  margin-top: 65px;
+  color: #a9c9f6;
+  line-height: 1.8;
+}
+
+@media (max-width: 420px) {
+  main { padding: 45px 15px; }
+  .gallery { gap: 10px; }
+  .photo { min-height: 130px; }
+}
+</style>
 </head>
+
 <body>
 
+<div class="stars" id="stars"></div>
+
+<main>
+
   <h1>Mi universo favorito eres tú 💙</h1>
-  <p>En un universo lleno de estrellas, tú eres mi favorita.</p>
+
+  <p class="subtitle">
+    En un universo lleno de estrellas,
+    tú siempre serás mi favorita.
+  </p>
+
+  <div class="heart">💙</div>
+
+  <section class="section">
+    <h2>✨ Un pequeño universo para ti</h2>
+
+    <div class="message">
+      Hay millones de estrellas en el cielo,
+      pero ninguna hace que mi mundo brille
+      tanto como tú.
+      <br><br>
+      Esta pequeña página es un lugar
+      donde quiero guardar un poquito
+      de todo lo bonito que significas para mí.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>💌 Una sorpresa para ti</h2>
+
+    <p class="subtitle">
+      Tengo algo especial que quiero decirte...
+    </p>
+
+    <button onclick="mostrarSorpresa()">
+      Abrir mi sorpresa 💙
+    </button>
+
+    <div id="surprise">
+      Si pudiera elegir un lugar en todo el universo,
+      elegiría aquel donde estés tú.
+      <br><br>
+      Gracias por formar parte de mi historia. 🌙
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📸 Nuestros pequeños recuerdos</h2>
+
+    <p class="subtitle">
+      Siete recuerdos, infinitas emociones.
+    </p>
+
+    <div class="gallery">
+      <div class="photo">💙 Fotografía 1</div>
+      <div class="photo">🌙 Fotografía 2</div>
+      <div class="photo">✨ Fotografía 3</div>
+      <div class="photo">🌌 Fotografía 4</div>
+      <div class="photo">💫 Fotografía 5</div>
+      <div class="photo">🪐 Fotografía 6</div>
+      <div class="photo">💗 Fotografía 7</div>
+    </div>
+  </section>
+
+  <footer>
+    Hecho con mucho amor 💙
+    <br>
+    En nuestro pequeño universo.
+  </footer>
+
+</main>
+
+<script>
+function mostrarSorpresa() {
+  const mensaje = document.getElementById("surprise");
+
+  if (mensaje.style.display === "block") {
+    mensaje.style.display = "none";
+  } else {
+    mensaje.style.display = "block";
+  }
+}
+
+const estrellas = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+  const estrella = document.createElement("div");
+  estrella.className = "star";
+  estrella.style.left = Math.random() * 100 + "%";
+  estrella.style.top = Math.random() * 100 + "%";
+  estrella.style.animationDelay = Math.random() * 3 + "s";
+  estrellas.appendChild(estrella);
+}
+</script>
 
 </body>
 </html>
